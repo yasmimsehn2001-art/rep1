@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ateliê — site vitrine
 
-## Getting Started
+Site de divulgação da loja: catálogo de produtos, páginas de produto com botão de WhatsApp e formulário de encomenda personalizada.
 
-First, run the development server:
+## Rodar localmente
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como editar o conteúdo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| O quê | Onde |
+| --- | --- |
+| Nome da loja, WhatsApp, Instagram, cidade, texto "Sobre" | `lib/store-config.ts` |
+| Produtos (nome, preço, descrição, fotos, destaque) | `lib/products.ts` |
+| Categorias (nome, emoji, descrição) | `lib/products.ts` (lista `categories`) |
+| Fotos | `public/imagens/produtos/` |
+| Cores do site | `app/globals.css` (bloco `:root` e tokens `--color-cat-*`) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adicionar um produto
+1. Coloque a foto em `public/imagens/produtos/`, por exemplo `funko-noivos-1.jpg`. Uma foto quadrada fica melhor.
+2. Em `lib/products.ts`, copie um item da lista `products` e altere os campos:
+   - `slug`: o endereço da página, sem espaços nem acentos. Ex.: `funko-noivos`.
+   - `images`: `["/imagens/produtos/funko-noivos-1.jpg"]`.
+   - `price`: o preço em número. Se não houver preço fixo, use `priceLabel: "Sob encomenda"`.
+   - `featured: true`: faz o produto aparecer nos destaques da página inicial.
+   - `madeToOrder: true`: mostra o selo "Personalizável".
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Como funciona a encomenda
+O formulário em `/encomenda` valida os dados no servidor com uma Server Action (`actions/create-custom-order.ts`). Depois, abre o WhatsApp da loja com a mensagem já escrita. Não é preciso banco de dados nem serviço pago.
