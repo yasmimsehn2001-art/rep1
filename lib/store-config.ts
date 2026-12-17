@@ -12,8 +12,8 @@ export const storeConfig = {
   instagram: "atelie_popartes",
   city: "Blumenau - SC",
   about: [
-    "Oi! Eu transformo ideias em peças únicas. Comecei pintando por hobby e hoje crio Funkos customizados, quadros, peças em resina e presentes personalizados para todo o Brasil.",
-    "Cada encomenda é feita à mão, com atenção a cada detalhe. Me chama no WhatsApp e vamos criar algo especial juntos!",
+    "O Ateliê PopArtes transforma ideias em peças únicas. Nasceu de um hobby de pintura e hoje cria Funkos customizados, quadros, peças em resina e presentes personalizados, com envio para todo o Brasil.",
+    "Cada encomenda é feita à mão, com atenção a cada detalhe. É só chamar no WhatsApp para transformar a sua ideia em algo especial.",
   ],
 } as const;
 
