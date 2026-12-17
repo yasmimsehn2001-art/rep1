@@ -28,10 +28,7 @@ const productSchema = z.object({
     .string()
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Endereço da página deve ter só letras minúsculas, números e hífens"),
   name: z.string().trim().min(1, "Produto sem nome"),
-  categories: z
-    .array(z.enum(CATEGORY_IDS, { message: "Categoria inválida" }))
-    .min(1, "Escolha pelo menos 1 categoria")
-    .transform((ids) => [...new Set(ids)]),
+  category: z.enum(CATEGORY_IDS, { message: "Categoria inválida" }),
   description: z.string().trim().min(1, "Produto sem descrição"),
   price: z.preprocess(empty, z.number().nonnegative("Preço não pode ser negativo").optional()),
   priceLabel: optionalText,

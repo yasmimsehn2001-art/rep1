@@ -1,11 +1,9 @@
 {
   "products": [
     {
-      "name": "Funko Casal Personalizado",
       "slug": "funko-casal",
-      "categories": [
-        "funko"
-      ],
+      "name": "Funko Casal Personalizado",
+      "category": "funko",
       "description": "Dois Funkos customizados representando você e seu amor — roupas, cabelo e acessórios do jeitinho de vocês. Acompanha caixinha personalizada.",
       "price": 480,
       "priceLabel": "Sob consulta",
@@ -16,11 +14,9 @@
       "madeToOrder": true
     },
     {
-      "name": "Chaveiro de Resina",
       "slug": "chaveiro-resina-flores",
-      "categories": [
-        "resina"
-      ],
+      "name": "Chaveiro de Resina",
+      "category": "resina",
       "description": "Chaveiro em resina personalizado.",
       "price": 35,
       "priceLabel": "Sob consulta",
@@ -33,11 +29,9 @@
       "madeToOrder": true
     },
     {
-      "name": "Funko Personalizado",
       "slug": "funko-personalizado",
-      "categories": [
-        "funko"
-      ],
+      "name": "Funko Personalizado",
+      "category": "funko",
       "description": "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
       "price": 350,
       "priceLabel": "Sob consulta",
@@ -51,11 +45,9 @@
       "madeToOrder": true
     },
     {
-      "name": "Pintura acrílica feita à Mão",
       "slug": "retrato-pintado",
-      "categories": [
-        "pintura"
-      ],
+      "name": "Pintura acrílica feita à Mão",
+      "category": "pintura",
       "description": "Retrato a partir da sua foto favorita, em tela ou papel especial. Tamanhos sob consulta.",
       "priceLabel": "Sob encomenda",
       "images": [
@@ -65,11 +57,9 @@
       "madeToOrder": true
     },
     {
-      "name": "Eternização em Resina",
       "slug": "eternizacao-resina-grande",
-      "categories": [
-        "resina"
-      ],
+      "name": "Eternização em Resina",
+      "category": "resina",
       "description": "Chaveiro em resina personalizado.",
       "price": 390,
       "priceLabel": "Sob consulta",
@@ -80,11 +70,9 @@
       "madeToOrder": true
     },
     {
-      "name": "Eternização em Resina",
       "slug": "eternizacao-resina-pequeno",
-      "categories": [
-        "resina"
-      ],
+      "name": "Eternização em Resina",
+      "category": "resina",
       "description": "Moldura de resina pequena personalizada.",
       "price": 35,
       "priceLabel": "Sob consulta",
@@ -113,12 +101,6 @@
       "name": "Resina",
       "description": "Chaveiros, porta-joias, bandejas e peças em resina epóxi.",
       "cover": "/imagens/produtos/capa-resina.jpg"
-    },
-    {
-      "id": "personalizados",
-      "name": "Personalizados",
-      "description": "Presentes e artes criados do zero a partir da sua ideia.",
-      "cover": "/imagens/produtos/capa-personalizados.jpg"
     },
     {
       "id": "artesanato",

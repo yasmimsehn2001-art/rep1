@@ -14,7 +14,7 @@ const enter = "transition-[opacity,translate,scale,clip-path] duration-900 ease-
 
 export function CategoryGrid() {
   return (
-    <RevealOnView className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+    <RevealOnView className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {getCategories().map((category, index) => (
         <Link
           key={category.id}
@@ -40,7 +40,7 @@ export function CategoryGrid() {
               src={category.cover}
               alt=""
               fill
-              sizes="(max-width: 768px) 50vw, 20vw"
+              sizes="(max-width: 768px) 50vw, 25vw"
 
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
             />

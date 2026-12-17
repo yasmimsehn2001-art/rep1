@@ -38,18 +38,15 @@ content:
             pattern:
               regex: '^([a-z0-9]+(-[a-z0-9]+)*)?$'
               message: Use só letras minúsculas, números e hífens (sem acentos ou espaços).
-          - name: categories
-            label: Categorias
-            description: Escolha uma ou mais. A primeira é a principal (usada nos botões "Ver mais" e "Quero algo diferente").
+          - name: category
+            label: Categoria
             type: select
             required: true
             options:
-              multiple: true
               values:
                 - { value: funko, label: Funko Pops }
                 - { value: pintura, label: Pintura }
                 - { value: resina, label: Resina }
-                - { value: personalizados, label: Personalizados }
                 - { value: artesanato, label: Artesanato }
           - name: description
             label: Descrição
@@ -85,11 +82,11 @@ content:
 
       - name: categories
         label: Categorias
-        description: As 5 categorias do site. Dá para mudar nome, descrição e capa; criar novas categorias exige mudança no código.
+        description: As 4 categorias do site. Dá para mudar nome, descrição e capa; criar novas categorias exige mudança no código.
         type: object
         list:
-          min: 5
-          max: 5
+          min: 4
+          max: 4
           collapsible: true
         fields:
           - name: id

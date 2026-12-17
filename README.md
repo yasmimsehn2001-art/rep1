@@ -26,7 +26,7 @@ O painel é o **Pages CMS**, gratuito e ligado ao GitHub.
 
 ### Adicionar um produto
 1. Em **Produtos**, clique em **Add an entry** (ou **+**), no fim da lista.
-2. Preencha **Nome**, **Categorias**, **Descrição** e pelo menos **1 foto**. Um produto pode ter mais de uma categoria; a primeira escolhida é a principal.
+2. Preencha **Nome**, **Categoria**, **Descrição** e pelo menos **1 foto**.
 3. Deixe **Endereço da página** vazio para ele ser criado a partir do nome. Por exemplo, "Caneca Pintada" vira `caneca-pintada`.
 4. Clique em **Save**.
 

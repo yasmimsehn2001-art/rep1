@@ -23,20 +23,13 @@ export function getCategory(id: CategoryId): Category {
 }
 
 export function getProducts(category?: CategoryId): Product[] {
-  return category ? products.filter((p) => p.categories.includes(category)) : products;
+  return category ? products.filter((p) => p.category === category) : products;
 }
 
-/** All categories of a product, the main one (first) first. */
-export function getProductCategories(product: Product): Category[] {
-  return product.categories.map(getCategory);
-}
-
-/** Other products sharing at least one category, those sharing the main one first. */
+/** Other products of the same category. */
 export function getRelatedProducts(product: Product, limit = 3): Product[] {
-  const [main] = product.categories;
-  return products
-    .filter((p) => p.slug !== product.slug && p.categories.some((id) => product.categories.includes(id)))
-    .sort((a, b) => Number(b.categories.includes(main)) - Number(a.categories.includes(main)))
+  return getProducts(product.category)
+    .filter((p) => p.slug !== product.slug)
     .slice(0, limit);
 }
 

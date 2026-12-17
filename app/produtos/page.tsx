@@ -4,7 +4,7 @@ import { Catalog } from "@/components/catalog";
 
 export const metadata: Metadata = {
   title: "Produtos",
-  description: "Catálogo de Funkos customizados, pinturas, resina, artesanato e personalizados.",
+  description: "Catálogo de Funkos customizados, pinturas, peças em resina e artesanato.",
 };
 
 export default function ProdutosPage() {
