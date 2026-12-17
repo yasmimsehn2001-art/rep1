@@ -1,22 +1,35 @@
 # Project: [projeto1]
 
+Site vitrine + catálogo do Ateliê PopArtes. **Site 100% estático** publicado no GitHub Pages:
+https://yasmimsehn2001-art.github.io/rep1/
+
 ## Tech Stack
-- Next.js 16 (App Router), React 19, TypeScript
+- Next.js 16 (App Router) com `output: "export"`, React 19, TypeScript
 - TailwindCSS 4, shadcn/ui
-- React Hook Form + Zod (validação)
-- Server Component First
+- React Hook Form + Zod (validação no navegador)
+- Server Component First (renderizados no build, viram HTML estático)
 
 ## Commands
 - `npm run dev` — servidor local (porta 3000)
-- `npm run build` — build de produção
+- `npm run build` — gera o site estático em `out/`
+- No PowerShell, se `npm` for bloqueado por política de scripts: usar `npm.cmd run dev`
+
+## Deploy
+- Todo push no `main` dispara `.github/workflows/deploy-pages.yml`, que faz o build e publica no GitHub Pages
+- O workflow define `NEXT_PUBLIC_BASE_PATH=/rep1`; localmente fica vazio
+- Para testar o build como no Pages (Git Bash): `MSYS_NO_PATHCONV=1 NEXT_PUBLIC_BASE_PATH=/rep1 npm run build`
 
 ## Architecture
 - App Router: rotas em `app/`, agrupadas por `(grupo)/`
 - Server Components por padrão — só adicionar `'use client'` quando usar hooks/eventos/browser APIs
-- Mutações via Server Actions em `actions/` — NUNCA chamar DB direto em Client Components
+- **Sem servidor em produção**: NÃO usar Server Actions, Route Handlers, `cookies()`, `headers()`, middleware nem `searchParams` em página
+  - Query string (`?categoria=`) é lida no client com `useSearchParams()` dentro de `<Suspense>` (ex.: `components/catalog.tsx`)
+  - Formulários validam com Zod no navegador e abrem o WhatsApp (`lib/order-message.ts` + `lib/whatsapp.ts`)
+- Rotas dinâmicas precisam de `generateStaticParams()` + `export const dynamicParams = false`
+- Conteúdo (produtos, categorias, contatos) fica em `lib/products.ts` e `lib/store-config.ts`
 - `components/ui/` — primitivos reutilizáveis (shadcn)
 - `components/` — componentes de feature
-- `lib/` — helpers, clients (supabase, stripe), configurações
+- `lib/` — helpers e configurações
 - `types/` — tipos globais e schemas Zod compartilhados
 
 ## Code Style
@@ -27,18 +40,27 @@
 - Nomes de arquivo: kebab-case. Componentes: PascalCase
 
 ## Environment Variables
-- `NEXT_PUBLIC_*` apenas para valores seguros no client
-- Segredos (DB, API keys) apenas em Server Actions ou Route Handlers
-- Copiar `.env.example` para `.env.local` ao clonar
+- Tudo que o site usa vai parar no HTML/JS público — NUNCA colocar segredos (API keys, senhas) no projeto
+- `NEXT_PUBLIC_BASE_PATH` é o único env usado (definido pelo workflow de deploy)
 
 ## Workflow
 - ALWAYS run `npm run type-check && npm run lint` após uma série de mudanças
-- Rodar um teste por vez, não o suite completo: `npm run test -- NomeDoArquivo`
+- Antes de mudanças grandes, rodar `npm run build` para garantir que o export estático continua funcionando
 - Branch naming: `feat/`, `fix/`, `chore/` + descrição em kebab-case
 - Commits em inglês, imperativo: "add OAuth callback handler"
 
+## Imagens novas — validar SEMPRE
+Sempre que uma imagem nova for adicionada (em `public/` ou referenciada em `lib/products.ts`, `lib/store-config.ts` etc.), validar ANTES de usar/commitar:
+- **Tipo de arquivo:** só `.jpg`/`.jpeg`, `.png`, `.webp`, `.gif`, `.svg` ou `.ico`. Qualquer outro (`.heic`, `.heif`, `.tiff`, `.bmp`, `.avif` de celular etc.) → converter para `.jpg` com `sharp` (já instalado) e atualizar os caminhos
+- **Dimensão:** no máximo ~1600px no lado maior → se passar, redimensionar com `sharp` (`resize({ width/height: 1600, withoutEnlargement: true })`, respeitando a orientação com `.rotate()`)
+- **Peso:** fotos até ~500 KB → se passar, recomprimir (`jpeg({ quality: 82, mozjpeg: true })` ou `webp`)
+- **Nome:** kebab-case, sem acentos nem espaços (ex.: `funko-wandinha-1.jpg`)
+- **Caminho:** confirmar que o arquivo existe e que o caminho no código bate exatamente (maiúsculas/minúsculas importam no GitHub Pages, que roda em Linux)
+- Exceção: o GIF animado da marca não deve ser redimensionado/recomprimido com `sharp` (perde a animação)
+- Informar ao usuário o que foi convertido/reduzido (tamanho antes → depois)
+
 ## Common Gotchas
-- `revalidatePath()` e `revalidateTag()` só funcionam em Server Actions/Route Handlers
-- Middleware em `middleware.ts` na raiz — não dentro de `app/`
-- Supabase client no server: usar `createServerClient` (cookies). No client: `createBrowserClient`
-- Imagens externas precisam de domínio autorizado em `next.config.ts` (remotePatterns)
+- Imagens: sempre via `next/image` sem `unoptimized` — o loader `lib/image-loader.ts` adiciona o base path `/rep1`. Caminho escrito à mão (`<img src="/...">`, CSS `url()`) quebra no Pages
+- Links internos sempre com `next/link` (ele já adiciona o base path)
+- Não há otimização de imagem em produção: fotos novas em `public/imagens/` devem ser `.jpg`/`.png`/`.webp` (nada de `.heic`) e de tamanho razoável (até ~1600px)
+- Imagens externas (`https://...`) passam pelo loader sem alteração e sem otimização — prefira salvar a imagem em `public/`
