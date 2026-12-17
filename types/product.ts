@@ -1,11 +1,5 @@
-export const CATEGORY_IDS = [
-  "artesanato",
-  "funko",
-  "pintura",
-  "resina",
-] as const;
-
-export type CategoryId = (typeof CATEGORY_IDS)[number];
+/** A category's id is the name of its file in content/categorias/ (e.g. "funko"). */
+export type CategoryId = string;
 
 export type Category = {
   id: CategoryId;
@@ -29,10 +23,3 @@ export type Product = {
   featured?: boolean;
   madeToOrder?: boolean;
 };
-
-export function isCategoryId(value: unknown): value is CategoryId {
-  return (
-    typeof value === "string" &&
-    (CATEGORY_IDS as readonly string[]).includes(value)
-  );
-}

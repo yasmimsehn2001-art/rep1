@@ -1,19 +1,25 @@
-import data from "@/content/products.json";
+import categoryData from "@/content/categories.generated.json";
+import productData from "@/content/products.json";
 import { parseContent } from "@/types/content-schema";
 import type { Category, CategoryId, Product } from "@/types/product";
 
 /**
- * Products and categories come from content/products.json, edited through the
- * Pages CMS panel (see README). Do not add data here: edit the JSON instead.
- * The file is validated at build time, so a bad edit fails the deploy.
+ * Products come from content/products.json and categories from
+ * content/categorias/ (one file each, gathered by scripts/sync-categories.mjs),
+ * all edited through the Pages CMS panel (see README). Do not add data here.
+ * The content is validated at build time, so a bad edit fails the deploy.
  */
-const content = parseContent(data);
+const content = parseContent({ ...productData, categories: categoryData });
 
 export const categories: Category[] = content.categories;
 export const products: Product[] = content.products;
 
 export function getCategories(): Category[] {
   return categories;
+}
+
+export function isCategoryId(value: unknown): value is CategoryId {
+  return typeof value === "string" && categories.some((c) => c.id === value);
 }
 
 export function getCategory(id: CategoryId): Category {

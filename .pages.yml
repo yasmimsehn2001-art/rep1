@@ -1,4 +1,6 @@
 # Pages CMS (https://app.pagescms.org): painel para editar produtos e categorias.
+# Categorias: um arquivo por categoria em content/categorias/ (o nome do arquivo
+# é o identificador usado no link ?categoria=); o produto aponta para o arquivo.
 # Cada "Save" no painel faz um commit no main, e o GitHub Actions publica o site.
 # As fotos enviadas são conferidas e ajustadas (formato, tamanho, peso, nome)
 # por scripts/content-images.mjs durante a publicação.
@@ -16,7 +18,7 @@ settings:
 
 content:
   - name: catalogo
-    label: Produtos e categorias
+    label: Produtos
     type: file
     path: content/products.json
     format: json
@@ -40,14 +42,14 @@ content:
               message: Use só letras minúsculas, números e hífens (sem acentos ou espaços).
           - name: category
             label: Categoria
-            type: select
+            description: Para criar uma categoria nova, use o menu "Categorias".
+            type: reference
             required: true
             options:
-              values:
-                - { value: funko, label: Funko Pops }
-                - { value: pintura, label: Pintura }
-                - { value: resina, label: Resina }
-                - { value: artesanato, label: Artesanato }
+              collection: categorias
+              value: '{path}'
+              label: '{fields.name}'
+              search: name
           - name: description
             label: Descrição
             type: text
@@ -80,28 +82,33 @@ content:
             type: boolean
             default: true
 
-      - name: categories
-        label: Categorias
-        description: As 4 categorias do site. Dá para mudar nome, descrição e capa; criar novas categorias exige mudança no código.
-        type: object
-        list:
-          min: 4
-          max: 4
-          collapsible: true
-        fields:
-          - name: id
-            label: Identificador
-            type: string
-            readonly: true
-          - name: name
-            label: Nome
-            type: string
-            required: true
-          - name: description
-            label: Descrição
-            type: text
-            required: true
-          - name: cover
-            label: Capa
-            type: image
-            required: true
+  - name: categorias
+    label: Categorias
+    description: Crie, edite ou apague categorias. Antes de apagar uma, mude os produtos dela para outra categoria (senão o site não é atualizado).
+    type: collection
+    path: content/categorias
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: name
+      fields: [name, order]
+    fields:
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: description
+        label: Descrição
+        type: text
+        required: true
+      - name: cover
+        label: Capa
+        description: Foto do quadro da categoria na página inicial.
+        type: image
+        required: true
+      - name: order
+        label: Posição
+        description: Ordem em que aparece no site (1 = primeira). Vazio = no fim, em ordem alfabética.
+        type: number
+        options:
+          min: 1

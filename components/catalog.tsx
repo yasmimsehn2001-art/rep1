@@ -3,8 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { CategoryFilter } from "@/components/category-filter";
 import { ProductCard } from "@/components/product-card";
-import { getCategory, getProducts } from "@/lib/products";
-import { isCategoryId, type CategoryId } from "@/types/product";
+import { getCategory, getProducts, isCategoryId } from "@/lib/products";
+import type { CategoryId } from "@/types/product";
 
 /** Product grid filtered by `?categoria=` (read in the browser: the site is static). */
 export function Catalog() {

@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { CATEGORY_IDS } from "@/types/product";
 
 /**
- * Schema of content/products.json (edited through the Pages CMS panel).
+ * Schema of content/products.json plus the categories gathered from
+ * content/categorias/ (both edited through the Pages CMS panel).
  * The build parses the file with it, so an invalid edit fails the deploy with
  * a readable message instead of publishing a broken site.
  */
@@ -17,7 +17,7 @@ const imagePath = z
   .regex(/^\/imagens\/[^\s]+\.(jpe?g|png|webp|gif|svg)$/i, "Caminho de imagem inválido");
 
 const categorySchema = z.object({
-  id: z.enum(CATEGORY_IDS),
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Nome do arquivo da categoria deve ser em minúsculas, sem acentos ou espaços"),
   name: z.string().trim().min(1, "Categoria sem nome"),
   description: z.string().trim().min(1, "Categoria sem descrição"),
   cover: imagePath,
@@ -28,7 +28,11 @@ const productSchema = z.object({
     .string()
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Endereço da página deve ter só letras minúsculas, números e hífens"),
   name: z.string().trim().min(1, "Produto sem nome"),
-  category: z.enum(CATEGORY_IDS, { message: "Categoria inválida" }),
+  /** The panel stores the category file ("content/categorias/funko.json"); keep only its id. */
+  category: z
+    .string({ message: "Produto sem categoria" })
+    .min(1, "Produto sem categoria")
+    .transform((value) => value.replace(/^.*\//, "").replace(/\.json$/i, "")),
   description: z.string().trim().min(1, "Produto sem descrição"),
   price: z.preprocess(empty, z.number().nonnegative("Preço não pode ser negativo").optional()),
   priceLabel: optionalText,
@@ -54,18 +58,29 @@ export const contentSchema = z
       }
       seen.add(product.slug);
     });
-    for (const id of CATEGORY_IDS) {
-      if (!content.categories.some((category) => category.id === id)) {
-        ctx.addIssue({ code: "custom", path: ["categories"], message: `Categoria "${id}" está faltando` });
+    const ids = new Set<string>();
+    content.categories.forEach((category, index) => {
+      if (ids.has(category.id)) {
+        ctx.addIssue({ code: "custom", path: ["categories", index, "id"], message: `Categoria repetida: "${category.id}"` });
       }
-    }
+      ids.add(category.id);
+    });
+    content.products.forEach((product, index) => {
+      if (!ids.has(product.category)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["products", index, "category"],
+          message: `O produto "${product.name}" está na categoria "${product.category}", que não existe mais. Escolha outra categoria para ele no painel.`,
+        });
+      }
+    });
   });
 
-/** Parses content/products.json, throwing a readable, field-by-field error. */
+/** Parses the panel content, throwing a readable, field-by-field error. */
 export function parseContent(data: unknown) {
   const result = contentSchema.safeParse(data);
   if (!result.success) {
-    throw new Error(`content/products.json inválido:\n${z.prettifyError(result.error)}`);
+    throw new Error(`Conteúdo do painel inválido (content/):\n${z.prettifyError(result.error)}`);
   }
   return result.data;
 }

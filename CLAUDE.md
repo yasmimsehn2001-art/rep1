@@ -27,9 +27,12 @@ https://yasmimsehn2001-art.github.io/rep1/
   - Query string (`?categoria=`) é lida no client com `useSearchParams()` dentro de `<Suspense>` (ex.: `components/catalog.tsx`)
   - Formulários validam com Zod no navegador e abrem o WhatsApp (`lib/order-message.ts` + `lib/whatsapp.ts`)
 - Rotas dinâmicas precisam de `generateStaticParams()` + `export const dynamicParams = false`
-- Produtos e categorias ficam em `content/products.json`, editado pelo painel Pages CMS (`.pages.yml`). NUNCA colocar dados em `lib/products.ts`: ele só lê o JSON e valida com `types/content-schema.ts` (o build falha se o JSON for inválido)
+- Produtos ficam em `content/products.json` e categorias em `content/categorias/<id>.json` (um arquivo por categoria; o nome do arquivo é o id), ambos editados pelo painel Pages CMS (`.pages.yml`). NUNCA colocar dados em `lib/products.ts`: ele só lê o conteúdo e valida com `types/content-schema.ts` (o build falha se for inválido)
+  - `scripts/sync-categories.mjs` junta as categorias em `content/categories.generated.json` (não versionado), automaticamente antes de `dev`, `build` e `type-check`
+  - No produto, `category` guarda o caminho do arquivo (`content/categorias/funko.json`, campo `reference` do painel); o schema reduz para o id
   - Campo novo de produto: atualizar juntos `types/product.ts`, `types/content-schema.ts` e `.pages.yml`
-  - Categoria nova: `CATEGORY_IDS` em `types/product.ts` + lista `values` do select em `.pages.yml` + item em `content/products.json`
+  - Campo novo de categoria: atualizar juntos `types/product.ts`, `types/content-schema.ts` e a coleção `categorias` em `.pages.yml`
+  - Categorias são criadas/apagadas pelo painel: não existe lista fixa de ids no código
 - Contatos e textos da loja ficam em `lib/store-config.ts`
 - `components/ui/` — primitivos reutilizáveis (shadcn)
 - `components/` — componentes de feature

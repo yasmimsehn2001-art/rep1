@@ -12,7 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { orderSchema, type OrderInput } from "@/types/order-schema";
-import { isCategoryId, type Category, type Product } from "@/types/product";
+import { isCategoryId } from "@/lib/products";
+import type { Category, Product } from "@/types/product";
 
 const fieldClass = "h-12 rounded-xl border-input bg-card px-4 text-base";
 

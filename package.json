@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-categories.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-categories.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "pretype-check": "node scripts/sync-categories.mjs",
     "type-check": "tsc --noEmit",
-    "images": "node scripts/content-images.mjs"
+    "images": "node scripts/content-images.mjs",
+    "categories": "node scripts/sync-categories.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

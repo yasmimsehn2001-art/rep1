@@ -9,7 +9,8 @@
  *  - size: longest side at most 1600px (EXIF orientation respected)
  *  - weight: at most ~500 KB (recompressed; opaque PNGs become .jpg)
  *  - name: kebab-case, lowercase, no accents or spaces
- * Paths in content/products.json are updated to match, and the script fails if
+ * Paths in content/products.json and content/categorias/*.json (covers) are
+ * updated to match, and the script fails if
  * the JSON points to a photo that does not exist.
  *
  * Usage: node scripts/content-images.mjs [--check]
@@ -21,6 +22,7 @@ import sharp from "sharp";
 
 const ROOT = process.cwd();
 const CONTENT_FILE = path.join(ROOT, "content/products.json");
+const CATEGORY_DIR = path.join(ROOT, "content/categorias");
 const IMAGE_DIR = path.join(ROOT, "public/imagens/produtos");
 const PUBLIC_PREFIX = "/imagens/produtos/";
 
@@ -40,6 +42,17 @@ function kebab(text) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Writes JSON only when the data really changed (not just formatting), keeping
+ * the file's own trailing-newline style: Pages CMS saves without one, and a
+ * whitespace-only rewrite would add a pointless commit after every panel save.
+ */
+function writeIfChanged(file, raw, data) {
+  if (JSON.stringify(data) === JSON.stringify(JSON.parse(raw))) return;
+  const newline = raw.endsWith("\n") ? "\n" : "";
+  fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}${newline}`);
 }
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
@@ -74,6 +87,15 @@ async function encode(input, ext, hasAlpha) {
 async function main() {
   const raw = fs.readFileSync(CONTENT_FILE, "utf8");
   const content = JSON.parse(raw);
+  const categoryFiles = fs
+    .readdirSync(CATEGORY_DIR)
+    .filter((file) => file.toLowerCase().endsWith(".json"))
+    .map((file) => {
+      const full = path.join(CATEGORY_DIR, file);
+      const categoryRaw = fs.readFileSync(full, "utf8");
+      return { file: full, raw: categoryRaw, data: JSON.parse(categoryRaw) };
+    });
+  const categories = categoryFiles.map((c) => c.data);
   const changes = [];
   const problems = [];
 
@@ -160,11 +182,11 @@ async function main() {
 
   // 3. Point the JSON at the new names, then check every referenced photo exists.
   const fix = (p) => renamed.get(p) ?? p;
-  for (const category of content.categories) category.cover = fix(category.cover);
+  for (const category of categories) category.cover = fix(category.cover);
   for (const product of content.products) product.images = (product.images ?? []).map(fix);
 
   const refs = [
-    ...content.categories.map((c) => [`categoria "${c.name}"`, c.cover]),
+    ...categories.map((c) => [`categoria "${c.name}"`, c.cover]),
     ...content.products.flatMap((p) => (p.images ?? []).map((img) => [`produto "${p.name}"`, img])),
   ];
   for (const [owner, ref] of refs) {
@@ -176,13 +198,9 @@ async function main() {
     if (!fs.existsSync(path.join(ROOT, "public", ref))) problems.push(`${owner}: a foto ${ref} não existe`);
   }
 
-  // Rewrite only when the data really changed (not just formatting), keeping the
-  // file's own trailing-newline style: Pages CMS saves without one, and a
-  // whitespace-only rewrite would add a pointless commit after every panel save.
-  const dataChanged = JSON.stringify(content) !== JSON.stringify(JSON.parse(raw));
-  if (!checkOnly && dataChanged) {
-    const newline = raw.endsWith("\n") ? "\n" : "";
-    fs.writeFileSync(CONTENT_FILE, `${JSON.stringify(content, null, 2)}${newline}`);
+  if (!checkOnly) {
+    writeIfChanged(CONTENT_FILE, raw, content);
+    for (const category of categoryFiles) writeIfChanged(category.file, category.raw, category.data);
   }
 
   console.log(changes.length ? `Ajustes:\n  - ${changes.join("\n  - ")}` : "Fotos e produtos já estão dentro das regras.");

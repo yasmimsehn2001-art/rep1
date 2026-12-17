@@ -14,7 +14,7 @@ O painel é o **Pages CMS**, gratuito e ligado ao GitHub.
 3. Na lista de projetos, abra **rep1**.
 
 ### Editar um produto (preço, texto, fotos)
-1. No menu da esquerda, abra **Produtos e categorias**.
+1. No menu da esquerda, abra **Produtos**.
 2. Em **Produtos**, clique no produto para abrir os campos.
 3. Altere o que quiser:
    - **Preço (R$):** só o número, por exemplo `120` ou `35.90`. Deixe vazio se for "sob consulta".
@@ -30,6 +30,14 @@ O painel é o **Pages CMS**, gratuito e ligado ao GitHub.
 3. Deixe **Endereço da página** vazio para ele ser criado a partir do nome. Por exemplo, "Caneca Pintada" vira `caneca-pintada`.
 4. Clique em **Save**.
 
+### Criar, editar ou apagar categorias
+No menu da esquerda, abra **Categorias**.
+- **Criar:** clique em **Add an entry**, preencha **Nome**, **Descrição** e **Capa** e salve. Ela passa a aparecer na página inicial, no filtro do catálogo, no rodapé e no formulário de encomenda. Também fica disponível no campo **Categoria** de cada produto.
+- **Editar:** abra a categoria, mude o nome, a descrição ou a capa e salve. Para trocar a capa, envie a foto nova no campo **Capa**. Não apague o arquivo da foto antiga.
+- **Ordem:** o campo **Posição** define a ordem no site (1 = primeira).
+- **Apagar:** antes, mude os produtos dessa categoria para outra. Se algum produto continuar apontando para a categoria apagada, o site não é atualizado e a aba **Actions** mostra qual produto corrigir.
+- O link da categoria (`?categoria=...`) vem do nome que ela tinha ao ser criada. Mudar o nome depois não muda o link.
+
 ### O que acontece com as fotos
 Na publicação, as fotos são conferidas e ajustadas automaticamente:
 - fotos maiores que 1600 px são reduzidas;
@@ -40,7 +48,7 @@ Na publicação, as fotos são conferidas e ajustadas automaticamente:
 Esse ajuste aparece no histórico do GitHub como um commit **"chore: optimize uploaded images"**. É normal.
 
 ### Se o site não atualizar
-Veja a aba **Actions** do repositório no GitHub. Se a publicação ficou vermelha, abra-a e procure a mensagem **"content/products.json inválido"**. Ela diz qual produto e qual campo corrigir, por exemplo um produto sem foto. Corrija no painel e salve de novo.
+Veja a aba **Actions** do repositório no GitHub. Se a publicação ficou vermelha, abra-a e procure a mensagem **"Conteúdo do painel inválido"**. Ela diz qual produto e qual campo corrigir, por exemplo um produto sem foto. Corrija no painel e salve de novo.
 
 ## Rodar localmente
 
@@ -54,7 +62,8 @@ npm run images   # confere e ajusta as fotos de produto
 
 | O quê | Onde |
 | --- | --- |
-| Produtos e categorias | `content/products.json` (pelo painel) |
+| Produtos | `content/products.json` (pelo painel) |
+| Categorias | `content/categorias/*.json`, um arquivo por categoria (pelo painel) |
 | Campos do painel | `.pages.yml` |
 | Nome da loja, WhatsApp, Instagram, cidade, texto "Sobre" | `lib/store-config.ts` |
 | Fotos | `public/imagens/produtos/` |

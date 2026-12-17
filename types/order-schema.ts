@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CATEGORY_IDS } from "@/types/product";
+import { isCategoryId } from "@/lib/products";
 import { MIN_LEAD_DAYS, getMinDeadline, parseIsoDate } from "@/lib/order-deadline";
 
 export const orderSchema = z.object({
@@ -8,7 +8,7 @@ export const orderSchema = z.object({
     .string()
     .trim()
     .regex(/^[\d\s()+-]{10,20}$/, "Informe um WhatsApp válido com DDD"),
-  category: z.enum(CATEGORY_IDS, { message: "Escolha uma categoria" }),
+  category: z.string({ message: "Escolha uma categoria" }).refine(isCategoryId, "Escolha uma categoria"),
   idea: z
     .string()
     .trim()
