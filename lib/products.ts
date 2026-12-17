@@ -8,31 +8,31 @@ export const categories: Category[] = [
     id: "funko",
     name: "Funko Pops",
     description: "Funkos customizados com a sua cara, do seu pet ou do seu personagem favorito.",
-    cover: "/imagens/produtos/placeholder-funko.png",
+    cover: "/imagens/produtos/capa-funko.jpg",
   },
   {
     id: "pintura",
     name: "Pintura",
     description: "Quadros, telas e pinturas em objetos feitas à mão.",
-    cover: "/imagens/produtos/placeholder-pintura.png",
+    cover: "/imagens/produtos/capa-pintura.jpg",
   },
   {
     id: "resina",
     name: "Resina",
     description: "Chaveiros, porta-joias, bandejas e peças em resina epóxi.",
-    cover: "/imagens/produtos/placeholder-resina.png",
+    cover: "/imagens/produtos/capa-resina.jpg",
   },
   {
     id: "personalizados",
     name: "Personalizados",
     description: "Presentes e artes criados do zero a partir da sua ideia.",
-    cover: "/imagens/produtos/placeholder-personalizados.png",
+    cover: "/imagens/produtos/capa-personalizados.jpg",
   },
   {
     id: "artesanato",
     name: "Artesanato",
     description: "Peças decorativas e utilitárias feitas com carinho.",
-    cover: "/imagens/produtos/placeholder-artesanato.png",
+    cover: "/imagens/produtos/capa-artesanato.jpg",
   },
 ];
 
@@ -71,7 +71,7 @@ export const products: Product[] = [
     description:
       "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
     price: 350,
-    images: ["/imagens/produtos/Personalizado-wandinha1.jpg","/imagens/produtos/Personalizado-wandinha2.jpg","/imagens/produtos/Personalizado-wandinha3.jpg","/imagens/produtos/Personalizado-wandinha4.jpg"],
+    images: ["/imagens/produtos/personalizado-wandinha-1.jpg","/imagens/produtos/personalizado-wandinha-2.jpg","/imagens/produtos/personalizado-wandinha-3.jpg","/imagens/produtos/personalizado-wandinha-4.jpg"],
     featured: true,
     madeToOrder: true,
   },
