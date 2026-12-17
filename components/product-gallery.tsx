@@ -18,7 +18,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
             fill
             preload
             sizes="(max-width: 768px) 100vw, 50vw"
-            unoptimized={current.endsWith(".svg")}
+
             className="object-cover"
           />
         )}
@@ -37,7 +37,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                 i === selected ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : "opacity-60 hover:opacity-100",
               )}
             >
-              <Image src={src} alt="" fill sizes="80px" unoptimized={src.endsWith(".svg")} className="object-cover" />
+              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
             </button>
           ))}
         </div>

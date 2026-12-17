@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            unoptimized={cover.endsWith(".svg")}
+
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         )}

@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CategoryFilter } from "@/components/category-filter";
-import { ProductCard } from "@/components/product-card";
-import { getCategory, getProducts } from "@/lib/products";
-import { isCategoryId, type CategoryId } from "@/types/product";
+import { Catalog } from "@/components/catalog";
 
 export const metadata: Metadata = {
   title: "Produtos",
   description: "Catálogo de Funkos customizados, pinturas, resina, artesanato e personalizados.",
 };
 
-export default function ProdutosPage({ searchParams }: PageProps<"/produtos">) {
+export default function ProdutosPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 pt-14 md:px-8">
       <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">Catálogo</p>
@@ -19,32 +16,9 @@ export default function ProdutosPage({ searchParams }: PageProps<"/produtos">) {
         Tudo feito à mão. Não achou o que queria? Faça uma encomenda personalizada!
       </p>
       <Suspense fallback={<CatalogFallback />}>
-        <Catalog searchParams={searchParams} />
+        <Catalog />
       </Suspense>
     </div>
-  );
-}
-
-async function Catalog({ searchParams }: { searchParams: PageProps<"/produtos">["searchParams"] }) {
-  const { categoria } = await searchParams;
-  const active: CategoryId | undefined = isCategoryId(categoria) ? categoria : undefined;
-  const products = getProducts(active);
-
-  return (
-    <>
-      <div className="mt-10 border-b border-border pb-6">
-        <CategoryFilter active={active} />
-      </div>
-      {active && <p className="mt-6 text-muted-foreground">{getCategory(active).description}</p>}
-      <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </div>
-      {products.length === 0 && (
-        <p className="mt-8 text-center text-muted-foreground">Nenhum produto nesta categoria ainda.</p>
-      )}
-    </>
   );
 }
 

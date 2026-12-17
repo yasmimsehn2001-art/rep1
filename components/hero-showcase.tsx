@@ -63,7 +63,7 @@ export function HeroShowcase({
         alt={gifAlt}
         fill
         preload
-        unoptimized
+
         onLoad={start}
         sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 448px"
         className="object-contain mix-blend-multiply"
@@ -102,7 +102,7 @@ export function HeroShowcase({
                   alt=""
                   fill
                   sizes="64px"
-                  unoptimized={item.image.endsWith(".svg")}
+
                   className="object-cover"
                 />
               </span>

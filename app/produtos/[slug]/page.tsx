@@ -11,6 +11,9 @@ import { getCategory, getProductBySlug, getProducts, products } from "@/lib/prod
 import { cn } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
+/** Only the products listed in lib/products.ts exist (static site). */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CustomOrderForm } from "@/components/custom-order-form";
+import { OrderFormFromQuery } from "@/components/order-form-from-query";
 import { getCategories } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ const notes = [
   "Prazo médio de produção: 7 a 20 dias, conforme a peça.",
 ];
 
-export default function EncomendaPage({ searchParams }: PageProps<"/encomenda">) {
+export default function EncomendaPage() {
   return (
     <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 md:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
       <div className="lg:sticky lg:top-24 lg:self-start">
@@ -37,19 +38,10 @@ export default function EncomendaPage({ searchParams }: PageProps<"/encomenda">)
 
       <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-10">
         <Suspense fallback={<CustomOrderForm categories={getCategories()} />}>
-          <FormWithDefault searchParams={searchParams} />
+          <OrderFormFromQuery categories={getCategories()} />
         </Suspense>
       </div>
     </div>
   );
 }
 
-async function FormWithDefault({ searchParams }: { searchParams: PageProps<"/encomenda">["searchParams"] }) {
-  const { categoria } = await searchParams;
-  return (
-    <CustomOrderForm
-      categories={getCategories()}
-      defaultCategory={typeof categoria === "string" ? categoria : undefined}
-    />
-  );
-}

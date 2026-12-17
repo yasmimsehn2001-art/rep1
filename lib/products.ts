@@ -71,7 +71,7 @@ export const products: Product[] = [
     description:
       "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
     price: 350,
-    images: ["/imagens/produtos/Personalizado-wandinha1.heic","/imagens/produtos/Personalizado-wandinha2.heic","/imagens/produtos/Personalizado-wandinha3.heic","/imagens/produtos/Personalizado-wandinha4.heic"],
+    images: ["/imagens/produtos/Personalizado-wandinha1.jpg","/imagens/produtos/Personalizado-wandinha2.jpg","/imagens/produtos/Personalizado-wandinha3.jpg","/imagens/produtos/Personalizado-wandinha4.jpg"],
     featured: true,
     madeToOrder: true,
   },

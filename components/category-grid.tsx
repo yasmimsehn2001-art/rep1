@@ -41,7 +41,7 @@ export function CategoryGrid() {
               alt=""
               fill
               sizes="(max-width: 768px) 50vw, 20vw"
-              unoptimized={category.cover.endsWith(".svg")}
+
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
             />
           </div>

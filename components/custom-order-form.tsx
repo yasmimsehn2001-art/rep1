@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SendIcon } from "lucide-react";
-import { createCustomOrder } from "@/actions/create-custom-order";
+import { buildOrderMessage } from "@/lib/order-message";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,14 +22,10 @@ export function CustomOrderForm({
   categories: Category[];
   defaultCategory?: string;
 }) {
-  const [isPending, startTransition] = useTransition();
-  const [serverError, setServerError] = useState<string | null>(null);
-
   const {
     register,
     handleSubmit,
-    setError,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<OrderInput>({
     resolver: zodResolver(orderSchema),
     defaultValues: {
@@ -41,22 +37,10 @@ export function CustomOrderForm({
     },
   });
 
+  // Validated in the browser by orderSchema (zodResolver), then opens WhatsApp.
+  // The site is static (GitHub Pages), so there is no server step.
   const onSubmit = (data: OrderInput) => {
-    setServerError(null);
-    startTransition(async () => {
-      const result = await createCustomOrder(data);
-      if (result.ok) {
-        window.location.href = result.url;
-        return;
-      }
-      for (const [field, messages] of Object.entries(result.errors)) {
-        const message = messages?.[0];
-        if (message && field in orderSchema.shape) {
-          setError(field as keyof OrderInput, { message });
-        }
-      }
-      setServerError("Confira os campos destacados e tente de novo.");
-    });
+    window.location.assign(buildWhatsAppLink(buildOrderMessage(data)));
   };
 
   return (
@@ -113,15 +97,13 @@ export function CustomOrderForm({
         <Input id="deadline" placeholder="Ex.: até 20 de dezembro" className={fieldClass} {...register("deadline")} />
       </Field>
 
-      {serverError && <p className="text-sm font-semibold text-destructive">{serverError}</p>}
-
       <Button
         type="submit"
-        disabled={isPending}
+        disabled={isSubmitting}
         className="h-12 rounded-full text-base"
       >
         <SendIcon />
-        {isPending ? "Preparando mensagem…" : "Enviar pedido pelo WhatsApp"}
+        {isSubmitting ? "Preparando mensagem…" : "Enviar pedido pelo WhatsApp"}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
         Ao enviar, abriremos o WhatsApp com seu pedido já escrito. É só apertar enviar!
