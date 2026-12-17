@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { HeaderShell } from "@/components/header-shell";
 import { MobileNav } from "@/components/mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { navLinks } from "@/lib/nav-links";
@@ -9,9 +9,17 @@ import { Black_Han_Sans } from "next/font/google";
 
 export function SiteHeader() {
   return (
-    <HeaderShell>
+    <header className="sticky top-0 z-40 border-b border-blush/60 bg-blush/65 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="font-heading text-2xl tracking-tight">
+        <Link href="/" className="flex items-center gap-3 font-heading text-2xl tracking-tight">
+          <Image
+            src="/imagens/logo-atelie.png"
+            alt=""
+            width={44}
+            height={44}
+            preload
+            className="size-11 shrink-0"
+          />
           {storeConfig.name}
         </Link>
 
@@ -32,6 +40,6 @@ export function SiteHeader() {
 
         <MobileNav />
       </div>
-    </HeaderShell>
+    </header>
   );
 }

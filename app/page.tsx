@@ -155,7 +155,7 @@ export default function Home() {
             <h2 className="mt-3 text-4xl md:text-5xl">
               Acompanhe os <em>bastidores</em>
             </h2>
-            <p className="mt-3 max-w-md text-white/60">Peças novas, processo de criação e novidades toda semana.</p>
+            <p className="mt-3 max-w-md text-white/60">Peças novas e o processo de criação de cada trabalho.</p>
           </div>
           <a
             href={instagramUrl}

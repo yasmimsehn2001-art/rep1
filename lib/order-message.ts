@@ -1,3 +1,4 @@
+import { formatDeadline } from "@/lib/order-deadline";
 import { getCategory } from "@/lib/products";
 import type { OrderInput } from "@/types/order-schema";
 
@@ -11,6 +12,6 @@ export function buildOrderMessage({ name, phone, category, idea, deadline }: Ord
     `*Categoria:* ${getCategory(category).name}`,
     `*Ideia:* ${idea}`,
   ];
-  if (deadline) lines.push(`*Prazo desejado:* ${deadline}`);
+  if (deadline) lines.push(`*Para quando:* ${formatDeadline(deadline)}`);
   return lines.join("\n");
 }

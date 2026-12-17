@@ -1,8 +1,9 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SendIcon } from "lucide-react";
+import { DeadlinePicker } from "@/components/deadline-picker";
 import { buildOrderMessage } from "@/lib/order-message";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export function CustomOrderForm({
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<OrderInput>({
     resolver: zodResolver(orderSchema),
@@ -94,7 +96,20 @@ export function CustomOrderForm({
       </Field>
 
       <Field label="Para quando? (opcional)" htmlFor="deadline" error={errors.deadline?.message}>
-        <Input id="deadline" placeholder="Ex.: até 20 de dezembro" className={fieldClass} {...register("deadline")} />
+        <Controller
+          control={control}
+          name="deadline"
+          render={({ field }) => (
+            <DeadlinePicker
+              id="deadline"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              invalid={!!errors.deadline}
+              className={fieldClass}
+            />
+          )}
+        />
       </Field>
 
       <Button

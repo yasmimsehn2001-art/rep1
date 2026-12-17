@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CustomOrderForm } from "@/components/custom-order-form";
 import { OrderFormFromQuery } from "@/components/order-form-from-query";
+import { MIN_LEAD_DAYS } from "@/lib/order-deadline";
 import { getCategories } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 const notes = [
   "Respondo com um orçamento sem compromisso.",
   "Você aprova cada etapa antes de finalizarmos.",
-  "Prazo médio de produção: 7 a 20 dias, conforme a peça.",
+  `Encomendas com no mínimo ${MIN_LEAD_DAYS} dias de antecedência — cada peça é feita com calma.`,
 ];
 
 export default function EncomendaPage() {
