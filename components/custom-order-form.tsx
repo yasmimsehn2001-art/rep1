@@ -12,16 +12,19 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { orderSchema, type OrderInput } from "@/types/order-schema";
-import { isCategoryId, type Category } from "@/types/product";
+import { isCategoryId, type Category, type Product } from "@/types/product";
 
 const fieldClass = "h-12 rounded-xl border-input bg-card px-4 text-base";
 
 export function CustomOrderForm({
   categories,
   defaultCategory,
+  inspiration,
 }: {
   categories: Category[];
   defaultCategory?: string;
+  /** Product the customer started from; its link is added to the message. */
+  inspiration?: Product;
 }) {
   const {
     register,
@@ -42,7 +45,7 @@ export function CustomOrderForm({
   // Validated in the browser by orderSchema (zodResolver), then opens WhatsApp.
   // The site is static (GitHub Pages), so there is no server step.
   const onSubmit = (data: OrderInput) => {
-    window.location.assign(buildWhatsAppLink(buildOrderMessage(data)));
+    window.location.assign(buildWhatsAppLink(buildOrderMessage(data, inspiration)));
   };
 
   return (

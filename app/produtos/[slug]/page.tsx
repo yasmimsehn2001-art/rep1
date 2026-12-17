@@ -7,7 +7,9 @@ import { WhatsAppIcon } from "@/components/brand-icons";
 import { ProductCard, ProductPrice } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { buttonVariants } from "@/components/ui/button";
+import { absoluteUrl, productUrl } from "@/lib/asset-path";
 import { getCategory, getProductBySlug, getRelatedProducts, products } from "@/lib/products";
+import { storeConfig } from "@/lib/store-config";
 import { cn } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -22,7 +24,22 @@ export async function generateMetadata({ params }: PageProps<"/produtos/[slug]">
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Produto não encontrado" };
-  return { title: product.name, description: product.description };
+  // Link preview: WhatsApp shows this photo/title when the product link is in a message.
+  const cover = product.images[0];
+  return {
+    title: product.name,
+    description: product.description,
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: storeConfig.name,
+      title: product.name,
+      description: product.description,
+      url: productUrl(product.slug),
+      images: cover ? [{ url: absoluteUrl(cover), alt: product.name }] : undefined,
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default function ProductPage({ params }: PageProps<"/produtos/[slug]">) {
@@ -53,8 +70,13 @@ async function ProductContent({ params }: { params: PageProps<"/produtos/[slug]"
 
   const category = getCategory(product.category);
   const related = getRelatedProducts(product);
+  // The product link on its own line makes WhatsApp attach a preview card with the photo.
   const whatsappLink = buildWhatsAppLink(
-    `Oi! Tenho interesse no produto "${product.name}" que vi no site. Pode me passar mais detalhes?`,
+    [
+      `Oi! Tenho interesse no produto "${product.name}" que vi no site.`,
+      productUrl(product.slug),
+      "Pode me passar mais detalhes?",
+    ].join("\n"),
   );
 
   const details = [
@@ -95,7 +117,7 @@ async function ProductContent({ params }: { params: PageProps<"/produtos/[slug]"
             <WhatsAppIcon className="size-5" /> Encomendar pelo WhatsApp
           </a>
           <Link
-            href={`/encomenda?categoria=${category.id}`}
+            href={`/encomenda?categoria=${category.id}&produto=${product.slug}`}
             className={cn(buttonVariants({ variant: "outline" }), "mt-3 h-13 rounded-full text-base")}
           >
             Quero algo diferente

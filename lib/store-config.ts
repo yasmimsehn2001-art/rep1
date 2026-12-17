@@ -3,6 +3,8 @@
  */
 export const storeConfig = {
   name: "Ateliê PopArtes",
+  /** Endereço público do site (GitHub Pages): usado em links e pré-visualizações do WhatsApp. */
+  siteUrl: "https://yasmimsehn2001-art.github.io/rep1",
   tagline: "Arte feita à mão, do jeitinho que você imaginou.",
   description:
     "Artesanato, Funko Pops customizados, pinturas, peças em resina e artes personalizadas — cada peça é única e feita com carinho.",

@@ -3,6 +3,7 @@ import { Instrument_Serif, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
+import { absoluteUrl } from "@/lib/asset-path";
 import { storeConfig } from "@/lib/store-config";
 import "./globals.css";
 
@@ -24,6 +25,17 @@ export const metadata: Metadata = {
     template: `%s | ${storeConfig.name}`,
   },
   description: storeConfig.description,
+  metadataBase: new URL(storeConfig.siteUrl),
+  // Link previews (WhatsApp, Instagram, Facebook): defaults; product pages override.
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: storeConfig.name,
+    title: `${storeConfig.name} — Arte feita à mão`,
+    description: storeConfig.description,
+    url: absoluteUrl("/"),
+    images: [{ url: absoluteUrl("/imagens/logo-atelie.png"), width: 256, height: 256, alt: storeConfig.name }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

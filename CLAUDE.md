@@ -66,5 +66,6 @@ Sempre que uma imagem nova for adicionada (em `public/` ou referenciada em `cont
 ## Common Gotchas
 - Imagens: sempre via `next/image` sem `unoptimized` — o loader `lib/image-loader.ts` adiciona o base path `/rep1`. Caminho escrito à mão (`<img src="/...">`, CSS `url()`) quebra no Pages
 - Links internos sempre com `next/link` (ele já adiciona o base path)
+- Links públicos completos (mensagens de WhatsApp, pré-visualização Open Graph) usam `absoluteUrl()` / `productUrl()` de `lib/asset-path.ts`, baseados em `storeConfig.siteUrl` — WhatsApp mostra a foto do produto quando a mensagem tem o link da página dele numa linha própria
 - Não há otimização de imagem em produção: fotos novas em `public/imagens/` devem ser `.jpg`/`.png`/`.webp` (nada de `.heic`) e de tamanho razoável (até ~1600px)
 - Imagens externas (`https://...`) passam pelo loader sem alteração e sem otimização — prefira salvar a imagem em `public/`
