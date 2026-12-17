@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { InstagramIcon } from "@/components/brand-icons";
+import { AboutCollage } from "@/components/about-collage";
 import { CategoryGrid } from "@/components/category-grid";
 import { HeroShowcase } from "@/components/hero-showcase";
 import { ProductCard } from "@/components/product-card";
@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-0">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
             Ateliê · {storeConfig.city}
@@ -74,6 +74,7 @@ export default function Home() {
         <HeroShowcase
           gifSrc="/imagens/marca-animada.gif"
           gifAlt={`Logo animada do ${storeConfig.name}`}
+          className="lg:self-start"
           items={featured.slice(0, 3).map((p) => ({
             slug: p.slug,
             name: p.name,
@@ -132,16 +133,7 @@ export default function Home() {
 
       {/* Sobre */}
       <section id="sobre" className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-28 md:px-8 lg:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-          <Image
-            src="/imagens/produtos/placeholder-pintura.png"
-            alt={`A artista do ${storeConfig.name}`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            unoptimized
-            className="object-cover"
-          />
-        </div>
+        <AboutCollage />
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">Sobre</p>
           <h2 className="mt-3 text-4xl md:text-5xl">

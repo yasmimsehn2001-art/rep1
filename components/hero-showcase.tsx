@@ -24,7 +24,17 @@ const cascade = [
   { delay: "delay-[850ms]", offset: "ml-10 self-end" },
 ];
 
-export function HeroShowcase({ gifSrc, gifAlt, items }: { gifSrc: string; gifAlt: string; items: ShowcaseItem[] }) {
+export function HeroShowcase({
+  gifSrc,
+  gifAlt,
+  items,
+  className,
+}: {
+  gifSrc: string;
+  gifAlt: string;
+  items: ShowcaseItem[];
+  className?: string;
+}) {
   const [visible, setVisible] = useState(false);
   const startRef = useRef<number | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -46,7 +56,7 @@ export function HeroShowcase({ gifSrc, gifAlt, items }: { gifSrc: string; gifAlt
   }, [start]);
 
   return (
-    <div className="relative mx-auto aspect-[9/16] w-full max-w-xs sm:max-w-sm lg:max-w-md">
+    <div className={cn("relative mx-auto aspect-[9/16] w-full max-w-xs sm:max-w-sm lg:max-w-md", className)}>
       <Image
         ref={imgRef}
         src={gifSrc}

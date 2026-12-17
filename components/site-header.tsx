@@ -1,13 +1,15 @@
 import Link from "next/link";
+import { HeaderShell } from "@/components/header-shell";
 import { MobileNav } from "@/components/mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { navLinks } from "@/lib/nav-links";
 import { storeConfig } from "@/lib/store-config";
 import { cn } from "@/lib/utils";
+import { Black_Han_Sans } from "next/font/google";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+    <HeaderShell>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
         <Link href="/" className="font-heading text-2xl tracking-tight">
           {storeConfig.name}
@@ -30,6 +32,6 @@ export function SiteHeader() {
 
         <MobileNav />
       </div>
-    </header>
+    </HeaderShell>
   );
 }
