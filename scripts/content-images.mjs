@@ -176,8 +176,14 @@ async function main() {
     if (!fs.existsSync(path.join(ROOT, "public", ref))) problems.push(`${owner}: a foto ${ref} não existe`);
   }
 
-  const updated = `${JSON.stringify(content, null, 2)}\n`;
-  if (!checkOnly && updated !== raw) fs.writeFileSync(CONTENT_FILE, updated);
+  // Rewrite only when the data really changed (not just formatting), keeping the
+  // file's own trailing-newline style: Pages CMS saves without one, and a
+  // whitespace-only rewrite would add a pointless commit after every panel save.
+  const dataChanged = JSON.stringify(content) !== JSON.stringify(JSON.parse(raw));
+  if (!checkOnly && dataChanged) {
+    const newline = raw.endsWith("\n") ? "\n" : "";
+    fs.writeFileSync(CONTENT_FILE, `${JSON.stringify(content, null, 2)}${newline}`);
+  }
 
   console.log(changes.length ? `Ajustes:\n  - ${changes.join("\n  - ")}` : "Fotos e produtos já estão dentro das regras.");
   if (problems.length) {
