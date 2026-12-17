@@ -1,11 +1,11 @@
 {
   "products": [
     {
-      "slug": "funko-casal",
       "name": "Funko Casal Personalizado",
+      "slug": "funko-casal",
       "category": "funko",
       "description": "Dois Funkos customizados representando você e seu amor — roupas, cabelo e acessórios do jeitinho de vocês. Acompanha caixinha personalizada.",
-      "price": 480,
+      "price": 490,
       "priceLabel": "Sob consulta",
       "images": [
         "/imagens/produtos/placeholder-personalizados.jpeg"
@@ -14,8 +14,8 @@
       "madeToOrder": true
     },
     {
-      "slug": "chaveiro-resina-flores",
       "name": "Chaveiro de Resina",
+      "slug": "chaveiro-resina-flores",
       "category": "resina",
       "description": "Chaveiro em resina personalizado.",
       "price": 35,
@@ -29,11 +29,11 @@
       "madeToOrder": true
     },
     {
-      "slug": "funko-personalizado",
       "name": "Funko Personalizado",
+      "slug": "funko-personalizado",
       "category": "funko",
       "description": "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
-      "price": 350,
+      "price": 380,
       "priceLabel": "Sob consulta",
       "images": [
         "/imagens/produtos/personalizado-wandinha-1.jpg",
@@ -45,8 +45,8 @@
       "madeToOrder": true
     },
     {
-      "slug": "retrato-pintado",
       "name": "Pintura acrílica feita à Mão",
+      "slug": "retrato-pintado",
       "category": "pintura",
       "description": "Retrato a partir da sua foto favorita, em tela ou papel especial. Tamanhos sob consulta.",
       "priceLabel": "Sob encomenda",
@@ -57,8 +57,8 @@
       "madeToOrder": true
     },
     {
-      "slug": "eternizacao-resina-grande",
       "name": "Eternização em Resina",
+      "slug": "eternizacao-resina-grande",
       "category": "resina",
       "description": "Chaveiro em resina personalizado.",
       "price": 390,
@@ -70,8 +70,8 @@
       "madeToOrder": true
     },
     {
-      "slug": "eternizacao-resina-pequeno",
       "name": "Eternização em Resina",
+      "slug": "eternizacao-resina-pequeno",
       "category": "resina",
       "description": "Moldura de resina pequena personalizada.",
       "price": 35,
