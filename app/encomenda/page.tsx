@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const notes = [
   "Respondo com um orçamento sem compromisso.",
   "Você aprova cada etapa antes de finalizarmos.",
-  `Encomendas com no mínimo ${MIN_LEAD_DAYS} dias de antecedência — cada peça é feita com calma.`,
+  `Encomendas com no mínimo ${MIN_LEAD_DAYS} dias de antecedência — cada peça é feita com muito carinho e atenção aos detalhes.`,
 ];
 
 export default function EncomendaPage() {
