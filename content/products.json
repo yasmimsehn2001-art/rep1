@@ -1,4 +1,100 @@
 {
+  "products": [
+    {
+      "name": "Funko Casal Personalizado",
+      "slug": "funko-casal",
+      "categories": [
+        "funko"
+      ],
+      "description": "Dois Funkos customizados representando você e seu amor — roupas, cabelo e acessórios do jeitinho de vocês. Acompanha caixinha personalizada.",
+      "price": 450,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/placeholder-personalizados.jpeg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    },
+    {
+      "name": "Chaveiro de Resina",
+      "slug": "chaveiro-resina-flores",
+      "categories": [
+        "resina"
+      ],
+      "description": "Chaveiro em resina personalizado.",
+      "price": 35,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/chaveiro1.jpeg",
+        "/imagens/produtos/chaveiro2.jpeg",
+        "/imagens/produtos/chaveiro3.jpeg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    },
+    {
+      "name": "Funko Personalizado",
+      "slug": "funko-personalizado",
+      "categories": [
+        "funko"
+      ],
+      "description": "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
+      "price": 350,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/personalizado-wandinha-1.jpg",
+        "/imagens/produtos/personalizado-wandinha-2.jpg",
+        "/imagens/produtos/personalizado-wandinha-3.jpg",
+        "/imagens/produtos/personalizado-wandinha-4.jpg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    },
+    {
+      "name": "Pintura acrílica feita à Mão",
+      "slug": "retrato-pintado",
+      "categories": [
+        "pintura"
+      ],
+      "description": "Retrato a partir da sua foto favorita, em tela ou papel especial. Tamanhos sob consulta.",
+      "priceLabel": "Sob encomenda",
+      "images": [
+        "/imagens/produtos/pintura.jpeg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    },
+    {
+      "name": "Eternização em Resina",
+      "slug": "eternizacao-resina-grande",
+      "categories": [
+        "resina"
+      ],
+      "description": "Chaveiro em resina personalizado.",
+      "price": 390,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/resina-coracao-grande.jpg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    },
+    {
+      "name": "Eternização em Resina",
+      "slug": "eternizacao-resina-pequeno",
+      "categories": [
+        "resina"
+      ],
+      "description": "Moldura de resina pequena personalizada.",
+      "price": 35,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/resina-coracao-pequeno.jpeg"
+      ],
+      "featured": true,
+      "madeToOrder": true
+    }
+  ],
   "categories": [
     {
       "id": "funko",
@@ -29,97 +125,6 @@
       "name": "Artesanato",
       "description": "Peças decorativas e utilitárias feitas com carinho.",
       "cover": "/imagens/produtos/capa-artesanato.jpg"
-    }
-  ],
-  "products": [
-    {
-      "slug": "funko-casal",
-      "name": "Funko Casal Personalizado",
-      "categories": [
-        "funko"
-      ],
-      "description": "Dois Funkos customizados representando você e seu amor — roupas, cabelo e acessórios do jeitinho de vocês. Acompanha caixinha personalizada.",
-      "price": 450,
-      "images": [
-        "/imagens/produtos/placeholder-personalizados.jpeg"
-      ],
-      "featured": true,
-      "madeToOrder": true
-    },
-    {
-      "slug": "chaveiro-resina-flores",
-      "name": "Chaveiro de Resina",
-      "categories": [
-        "resina"
-      ],
-      "description": "Chaveiro em resina personalizado.",
-      "price": 35,
-      "images": [
-        "/imagens/produtos/chaveiro1.jpeg",
-        "/imagens/produtos/chaveiro2.jpeg",
-        "/imagens/produtos/chaveiro3.jpeg"
-      ],
-      "featured": true,
-      "madeToOrder": true
-    },
-    {
-      "slug": "funko-personalizado",
-      "name": "Funko Personalizado",
-      "categories": [
-        "funko"
-      ],
-      "description": "Um Funko com a sua cara! Pintado à mão a partir das suas fotos e preferências.",
-      "price": 350,
-      "images": [
-        "/imagens/produtos/personalizado-wandinha-1.jpg",
-        "/imagens/produtos/personalizado-wandinha-2.jpg",
-        "/imagens/produtos/personalizado-wandinha-3.jpg",
-        "/imagens/produtos/personalizado-wandinha-4.jpg"
-      ],
-      "featured": true,
-      "madeToOrder": true
-    },
-    {
-      "slug": "retrato-pintado",
-      "name": "Pintura acrílica feita à Mão",
-      "categories": [
-        "pintura"
-      ],
-      "description": "Retrato a partir da sua foto favorita, em tela ou papel especial. Tamanhos sob consulta.",
-      "priceLabel": "Sob encomenda",
-      "images": [
-        "/imagens/produtos/pintura.jpeg"
-      ],
-      "featured": true,
-      "madeToOrder": true
-    },
-    {
-      "slug": "eternizacao-resina-grande",
-      "name": "Eternização em Resina",
-      "categories": [
-        "resina"
-      ],
-      "description": "Chaveiro em resina personalizado.",
-      "price": 380,
-      "images": [
-        "/imagens/produtos/resina-coracao-grande.jpg"
-      ],
-      "featured": true,
-      "madeToOrder": true
-    },
-    {
-      "slug": "eternizacao-resina-pequeno",
-      "name": "Eternização em Resina",
-      "categories": [
-        "resina"
-      ],
-      "description": "Moldura de resina pequena personalizada.",
-      "price": 35,
-      "images": [
-        "/imagens/produtos/resina-coracao-pequeno.jpeg"
-      ],
-      "featured": true,
-      "madeToOrder": true
     }
   ]
 }
