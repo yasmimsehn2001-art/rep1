@@ -81,6 +81,19 @@
       ],
       "featured": true,
       "madeToOrder": true
+    },
+    {
+      "name": "Artesanato Personalizado",
+      "slug": "incensario-monster-preto-e-verde",
+      "category": "artesanato",
+      "description": "Incensário personalizado(monstro na lata).",
+      "price": 390,
+      "priceLabel": "Sob consulta",
+      "images": [
+        "/imagens/produtos/incensario-personalizado-monster-preto-e-verde.jpeg"
+      ],
+      "featured": true,
+      "madeToOrder": true
     }
   ],
   "categories": [
