@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCategory } from "@/lib/products";
+import { getProductCategories } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
@@ -14,7 +14,9 @@ export function ProductPrice({ product, className }: { product: Product; classNa
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const category = getCategory(product.category);
+  const categoryNames = getProductCategories(product)
+    .map((c) => c.name)
+    .join(" · ");
   const cover = product.images[0];
 
   return (
@@ -38,7 +40,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs tracking-wider text-muted-foreground uppercase">{category.name}</p>
+          <p className="text-xs tracking-wider text-muted-foreground uppercase">{categoryNames}</p>
           <h3 className="mt-1 font-medium underline-offset-4 group-hover:underline">{product.name}</h3>
         </div>
         <ProductPrice product={product} className="shrink-0 text-sm font-medium" />

@@ -12,6 +12,7 @@ https://yasmimsehn2001-art.github.io/rep1/
 ## Commands
 - `npm run dev` — servidor local (porta 3000)
 - `npm run build` — gera o site estático em `out/`
+- `npm run images` — aplica as regras de imagem em `public/imagens/produtos/` e atualiza `content/products.json` (`--check` só relata)
 - No PowerShell, se `npm` for bloqueado por política de scripts: usar `npm.cmd run dev`
 
 ## Deploy
@@ -26,7 +27,10 @@ https://yasmimsehn2001-art.github.io/rep1/
   - Query string (`?categoria=`) é lida no client com `useSearchParams()` dentro de `<Suspense>` (ex.: `components/catalog.tsx`)
   - Formulários validam com Zod no navegador e abrem o WhatsApp (`lib/order-message.ts` + `lib/whatsapp.ts`)
 - Rotas dinâmicas precisam de `generateStaticParams()` + `export const dynamicParams = false`
-- Conteúdo (produtos, categorias, contatos) fica em `lib/products.ts` e `lib/store-config.ts`
+- Produtos e categorias ficam em `content/products.json`, editado pelo painel Pages CMS (`.pages.yml`). NUNCA colocar dados em `lib/products.ts`: ele só lê o JSON e valida com `types/content-schema.ts` (o build falha se o JSON for inválido)
+  - Campo novo de produto: atualizar juntos `types/product.ts`, `types/content-schema.ts` e `.pages.yml`
+  - Categoria nova: `CATEGORY_IDS` em `types/product.ts` + lista `values` do select em `.pages.yml` + item em `content/products.json`
+- Contatos e textos da loja ficam em `lib/store-config.ts`
 - `components/ui/` — primitivos reutilizáveis (shadcn)
 - `components/` — componentes de feature
 - `lib/` — helpers e configurações
@@ -50,7 +54,7 @@ https://yasmimsehn2001-art.github.io/rep1/
 - Commits em inglês, imperativo: "add OAuth callback handler"
 
 ## Imagens novas — validar SEMPRE
-Sempre que uma imagem nova for adicionada (em `public/` ou referenciada em `lib/products.ts`, `lib/store-config.ts` etc.), validar ANTES de usar/commitar:
+Sempre que uma imagem nova for adicionada (em `public/` ou referenciada em `content/products.json`, `lib/store-config.ts` etc.), validar ANTES de usar/commitar. Para fotos de produto, rodar `npm run images`: ele aplica as regras abaixo e atualiza os caminhos (o mesmo script roda no deploy e corrige fotos enviadas pelo painel):
 - **Tipo de arquivo:** só `.jpg`/`.jpeg`, `.png`, `.webp`, `.gif`, `.svg` ou `.ico`. Qualquer outro (`.heic`, `.heif`, `.tiff`, `.bmp`, `.avif` de celular etc.) → converter para `.jpg` com `sharp` (já instalado) e atualizar os caminhos
 - **Dimensão:** no máximo ~1600px no lado maior → se passar, redimensionar com `sharp` (`resize({ width/height: 1600, withoutEnlargement: true })`, respeitando a orientação com `.rotate()`)
 - **Peso:** fotos até ~500 KB → se passar, recomprimir (`jpeg({ quality: 82, mozjpeg: true })` ou `webp`)

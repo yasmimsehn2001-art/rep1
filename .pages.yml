@@ -1,0 +1,110 @@
+# Pages CMS (https://app.pagescms.org): painel para editar produtos e categorias.
+# Cada "Save" no painel faz um commit no main, e o GitHub Actions publica o site.
+# As fotos enviadas são conferidas e ajustadas (formato, tamanho, peso, nome)
+# por scripts/content-images.mjs durante a publicação.
+
+media:
+  input: public/imagens/produtos
+  output: /imagens/produtos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 15MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: catalogo
+    label: Produtos e categorias
+    type: file
+    path: content/products.json
+    format: json
+    fields:
+      - name: products
+        label: Produtos
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: name
+            label: Nome
+            type: string
+            required: true
+          - name: slug
+            label: Endereço da página (opcional)
+            description: Parte final do link do produto, ex. funko-casal. Deixe vazio para gerar a partir do nome. Evite mudar depois de publicado (links antigos param de funcionar).
+            type: string
+            pattern:
+              regex: '^([a-z0-9]+(-[a-z0-9]+)*)?$'
+              message: Use só letras minúsculas, números e hífens (sem acentos ou espaços).
+          - name: categories
+            label: Categorias
+            description: Escolha uma ou mais. A primeira é a principal (usada nos botões "Ver mais" e "Quero algo diferente").
+            type: select
+            required: true
+            options:
+              multiple: true
+              values:
+                - { value: funko, label: Funko Pops }
+                - { value: pintura, label: Pintura }
+                - { value: resina, label: Resina }
+                - { value: personalizados, label: Personalizados }
+                - { value: artesanato, label: Artesanato }
+          - name: description
+            label: Descrição
+            type: text
+            required: true
+          - name: price
+            label: Preço (R$)
+            description: Deixe vazio se o preço for "sob consulta" ou variar por pedido.
+            type: number
+            options:
+              min: 0
+          - name: priceLabel
+            label: Texto quando não há preço
+            description: Mostrado no lugar do preço quando o campo acima está vazio.
+            type: string
+            default: Sob consulta
+          - name: images
+            label: Fotos
+            description: A primeira foto é a capa. Fotos grandes são reduzidas automaticamente na publicação.
+            type: image
+            required: true
+            options:
+              multiple:
+                max: 6
+          - name: featured
+            label: Destaque na página inicial
+            type: boolean
+            default: false
+          - name: madeToOrder
+            label: Feito sob encomenda (personalizável)
+            type: boolean
+            default: true
+
+      - name: categories
+        label: Categorias
+        description: As 5 categorias do site. Dá para mudar nome, descrição e capa; criar novas categorias exige mudança no código.
+        type: object
+        list:
+          min: 5
+          max: 5
+          collapsible: true
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            readonly: true
+          - name: name
+            label: Nome
+            type: string
+            required: true
+          - name: description
+            label: Descrição
+            type: text
+            required: true
+          - name: cover
+            label: Capa
+            type: image
+            required: true

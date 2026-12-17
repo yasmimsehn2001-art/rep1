@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/brand-icons";
 import { ProductCard, ProductPrice } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { buttonVariants } from "@/components/ui/button";
-import { getCategory, getProductBySlug, getProducts, products } from "@/lib/products";
+import { getProductBySlug, getProductCategories, getRelatedProducts, products } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -51,10 +51,10 @@ async function ProductContent({ params }: { params: PageProps<"/produtos/[slug]"
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const category = getCategory(product.category);
-  const related = getProducts(product.category)
-    .filter((p) => p.slug !== product.slug)
-    .slice(0, 3);
+  const productCategories = getProductCategories(product);
+  /** Main category: drives "Ver mais" and "Quero algo diferente". */
+  const category = productCategories[0];
+  const related = getRelatedProducts(product);
   const whatsappLink = buildWhatsAppLink(
     `Oi! Tenho interesse no produto "${product.name}" que vi no site. Pode me passar mais detalhes?`,
   );
@@ -78,12 +78,16 @@ async function ProductContent({ params }: { params: PageProps<"/produtos/[slug]"
         <ProductGallery images={product.images} alt={product.name} />
 
         <div className="flex flex-col lg:sticky lg:top-24 lg:self-start">
-          <Link
-            href={`/produtos?categoria=${category.id}`}
-            className="text-xs font-semibold tracking-[0.2em] text-accent uppercase hover:underline"
-          >
-            {category.name}
-          </Link>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+            {productCategories.map((c, i) => (
+              <span key={c.id} className="flex gap-3">
+                {i > 0 && <span aria-hidden>·</span>}
+                <Link href={`/produtos?categoria=${c.id}`} className="hover:underline">
+                  {c.name}
+                </Link>
+              </span>
+            ))}
+          </p>
           <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{product.name}</h1>
           <ProductPrice product={product} className="mt-4 text-2xl font-medium" />
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{product.description}</p>

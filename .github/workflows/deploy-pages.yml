@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # write: lets the build commit photos/slugs fixed by scripts/content-images.mjs
+  contents: write
   pages: write
   id-token: write
 
@@ -20,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so "git pull --rebase" works if photos are fixed
 
       - uses: actions/setup-node@v4
         with:
@@ -31,6 +34,24 @@ jobs:
         uses: actions/configure-pages@v5
 
       - run: npm ci
+
+      # Enforce the CLAUDE.md image rules on photos sent through the Pages CMS panel
+      # (format, 1600px, ~500 KB, kebab-case names) and fill in missing slugs.
+      # Fixes are committed back to main. Commits made with GITHUB_TOKEN do not
+      # trigger this workflow again, so there is no loop.
+      - name: Check and fix product photos
+        run: npm run images
+
+      - name: Commit fixed photos
+        run: |
+          if [ -n "$(git status --porcelain -- content public/imagens)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content public/imagens
+            git commit -m "chore: optimize uploaded images"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
 
       - name: Build static site
         run: npm run build

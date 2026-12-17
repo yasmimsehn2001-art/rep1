@@ -1,32 +1,65 @@
-# Ateliê — site vitrine
+# Ateliê PopArtes — site vitrine
 
 Site de divulgação da loja: catálogo de produtos, páginas de produto com botão de WhatsApp e formulário de encomenda personalizada.
+
+Site no ar: https://yasmimsehn2001-art.github.io/rep1/
+
+## Como editar produtos e preços pelo painel (sem mexer no código)
+
+O painel é o **Pages CMS**, gratuito e ligado ao GitHub.
+
+### Primeira vez
+1. Acesse **https://app.pagescms.org** e clique em **Sign in with GitHub**. Entre com a conta do GitHub dona do repositório.
+2. O Pages CMS pede para **instalar o GitHub App**. Escolha **Only select repositories**, marque **rep1** e confirme.
+3. Na lista de projetos, abra **rep1**.
+
+### Editar um produto (preço, texto, fotos)
+1. No menu da esquerda, abra **Produtos e categorias**.
+2. Em **Produtos**, clique no produto para abrir os campos.
+3. Altere o que quiser:
+   - **Preço (R$):** só o número, por exemplo `120` ou `35.90`. Deixe vazio se for "sob consulta".
+   - **Texto quando não há preço:** aparece no lugar do preço quando o campo acima está vazio.
+   - **Fotos:** arraste novas fotos ou clique para enviar, do computador ou do celular. A **primeira foto é a capa**. Dá para reordenar e remover.
+   - **Destaque na página inicial:** liga ou desliga o produto nos "Destaques".
+4. Clique em **Save**, no canto superior direito.
+5. Em **2 a 3 minutos** o site é atualizado sozinho.
+
+### Adicionar um produto
+1. Em **Produtos**, clique em **Add an entry** (ou **+**), no fim da lista.
+2. Preencha **Nome**, **Categorias**, **Descrição** e pelo menos **1 foto**. Um produto pode ter mais de uma categoria; a primeira escolhida é a principal.
+3. Deixe **Endereço da página** vazio para ele ser criado a partir do nome. Por exemplo, "Caneca Pintada" vira `caneca-pintada`.
+4. Clique em **Save**.
+
+### O que acontece com as fotos
+Na publicação, as fotos são conferidas e ajustadas automaticamente:
+- fotos maiores que 1600 px são reduzidas;
+- fotos acima de 500 KB são recomprimidas;
+- formatos de celular viram `.jpg`;
+- nomes com acento, espaço ou maiúscula são corrigidos.
+
+Esse ajuste aparece no histórico do GitHub como um commit **"chore: optimize uploaded images"**. É normal.
+
+### Se o site não atualizar
+Veja a aba **Actions** do repositório no GitHub. Se a publicação ficou vermelha, abra-a e procure a mensagem **"content/products.json inválido"**. Ela diz qual produto e qual campo corrigir, por exemplo um produto sem foto. Corrija no painel e salve de novo.
 
 ## Rodar localmente
 
 ```bash
 npm install
-npm run dev   # http://localhost:3000
+npm run dev      # http://localhost:3000
+npm run images   # confere e ajusta as fotos de produto
 ```
 
-## Como editar o conteúdo
+## Onde fica cada coisa (para mudanças no código)
 
 | O quê | Onde |
 | --- | --- |
+| Produtos e categorias | `content/products.json` (pelo painel) |
+| Campos do painel | `.pages.yml` |
 | Nome da loja, WhatsApp, Instagram, cidade, texto "Sobre" | `lib/store-config.ts` |
-| Produtos (nome, preço, descrição, fotos, destaque) | `lib/products.ts` |
-| Categorias (nome, emoji, descrição) | `lib/products.ts` (lista `categories`) |
 | Fotos | `public/imagens/produtos/` |
-| Cores do site | `app/globals.css` (bloco `:root` e tokens `--color-cat-*`) |
-
-### Adicionar um produto
-1. Coloque a foto em `public/imagens/produtos/`, por exemplo `funko-noivos-1.jpg`. Uma foto quadrada fica melhor.
-2. Em `lib/products.ts`, copie um item da lista `products` e altere os campos:
-   - `slug`: o endereço da página, sem espaços nem acentos. Ex.: `funko-noivos`.
-   - `images`: `["/imagens/produtos/funko-noivos-1.jpg"]`.
-   - `price`: o preço em número. Se não houver preço fixo, use `priceLabel: "Sob encomenda"`.
-   - `featured: true`: faz o produto aparecer nos destaques da página inicial.
-   - `madeToOrder: true`: mostra o selo "Personalizável".
+| Prazo mínimo das encomendas | `MIN_LEAD_DAYS` em `lib/order-deadline.ts` |
+| Cores do site | `app/globals.css` |
 
 ## Como funciona a encomenda
-O formulário em `/encomenda` valida os dados no servidor com uma Server Action (`actions/create-custom-order.ts`). Depois, abre o WhatsApp da loja com a mensagem já escrita. Não é preciso banco de dados nem serviço pago.
+O formulário em `/encomenda` valida os dados no navegador e abre o WhatsApp da loja com a mensagem já escrita. O site é estático no GitHub Pages, então não há servidor, banco de dados nem serviço pago.

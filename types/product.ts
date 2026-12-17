@@ -19,7 +19,8 @@ export type Category = {
 export type Product = {
   slug: string;
   name: string;
-  category: CategoryId;
+  /** Uma ou mais categorias. A primeira é a principal (links "Ver mais" e "Quero algo diferente"). */
+  categories: CategoryId[];
   description: string;
   /** Preço em reais. Deixe sem valor para mostrar só o `priceLabel`. */
   price?: number;
